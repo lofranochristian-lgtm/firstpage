@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Patente</title>
+</head>
+<body>
+<center>
+<h2>Inserisci i dati</h2>
+
+Nome: <input id="nome"><br><br>
+Cognome: <input id="cognome"><br><br>
+Età: <input id="eta"><br><br>
+
+<button onclick="controlla()">Invia</button>
+
+<p id="testo"></p>
+<img id="img" width="700">
+
+<script>
+function controlla() {
+    var nome = document.getElementById("nome").value;
+    var cognome = document.getElementById("cognome").value;
+    var eta = document.getElementById("eta").value;
+
+    var testo = document.getElementById("testo");
+    var img = document.getElementById("img");
+
+    if (eta >= 18) {
+        testo.innerHTML = nome + " " + cognome + " - Patente B";
+        img.src = "patente2.jpg";
+    }
+    else if (eta >= 16) {
+        testo.innerHTML = nome + " " + cognome + " - Patente A";
+        img.src = "patente.jpg";
+    }
+    else {
+        testo.innerHTML = "Riprova quando sarai più grande";
+        img.src = "immagine errore.jpg";
+    }
+}
+</script>
+</center>
+</body>
+</html>
